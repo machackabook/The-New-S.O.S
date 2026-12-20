@@ -39,8 +39,8 @@ The supplied Nexus telemetry and rate-exceeded search links, plus the two AI Stu
 
 ## Validation
 
-Added Node.js 24 tests for Retry-After parsing, bounded 429 recovery, non-idempotent deferral, authorization failure behavior, provider cooldown, command allowlisting, signature rejection, and nonce replay rejection. Added GitHub Actions workflow New S.O.S Integration Gates.
+Added Node.js 24 tests for Retry-After parsing, bounded 429 recovery, non-idempotent deferral, authorization failure behavior, provider cooldown, command allowlisting, signature rejection, nonce replay rejection, telemetry redaction, and Nexus Forensic evidence mapping. Added GitHub Actions workflow New S.O.S Integration Gates.
 
-CI execution is pending after this commit. No live device enrollment, browser-tab ingestion, provider quota test, or production deployment is claimed.
+GitHub Actions runs 50609131996 and 50609160546 were observed completing with failure. The connector did not return job steps or logs, so the failure cause is unresolved and no CI pass is claimed. The JSON source registry, rate-limit policy, and telemetry schema were independently parsed successfully through the repository connector. No live device enrollment, browser-tab ingestion, provider quota test, or production deployment is claimed.
 
 STATUS: INTEGRATION CONTRACTS ADDED | EVIDENCE GATES PRESERVED | STAGE-59 HISTORY UNCHANGED

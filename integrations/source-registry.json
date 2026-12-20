@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "target": {
+    "repository": "machackabook/The-New-S.O.S",
+    "branch": "main",
+    "baseline_commit": "913d394dfc3c1ae547d89f85394d911ce17c8f6b",
+    "baseline_stage": 59,
+    "preservation": {
+      "numeral_lock": "137451921129154222",
+      "geometry_cases": ["infinity", "hamiltonian", "triangular", "torus"],
+      "existing_stage_records": "append-only; add STAGE-60.md; do not rewrite prior stages",
+      "README": "preserve existing source text"
+    }
+  },
+  "repositories": [
+    {
+      "id": "new-sos",
+      "repository": "machackabook/The-New-S.O.S",
+      "branch": "main",
+      "role": "primary continuity and integration control record",
+      "baseline_commit": "913d394dfc3c1ae547d89f85394d911ce17c8f6b",
+      "status": "PRIMARY"
+    },
+    {
+      "id": "sovereign-dragoniOS-security",
+      "repository": "machackabook/Azazels-Dragonite",
+      "branch": "main",
+      "historical_source_commit": "3b1e41353e0e6b013a34896c2e9bbba7a8085683",
+      "role": "DragoniOS security design and device-defense reference",
+      "status": "HISTORICAL_SOURCE_REVIEWED",
+      "branch_drift": "The referenced commit rebranded the app from Sovereign Seal - DragoniOS Security Host to TerraSphere 3D. Treat the pinned commit and surviving security artifacts as historical source evidence, not as proof that current main is still the same product.",
+      "reviewed_artifacts": [
+        "security_spec.md",
+        "scripts/threat_takeover.py",
+        "src/components/DragonTerminal.tsx",
+        "src/components/MitreAttackNavigatorModal.tsx"
+      ],
+      "integration_policy": "Import defensive policy and threat-model references only. Do not execute takeover code or trust UI success messages as host-operation receipts."
+    },
+    {
+      "id": "nexus-forensic",
+      "repository": "machackabook/A-Space-Above-Clouds",
+      "branch": "main",
+      "reviewed_source_commit": "054f5e415b8030c7e35eedeb3a86d8225e541d83",
+      "product_name": "Nexus Forensic Studio",
+      "package_id": "io.nexusstudio.forensic.app",
+      "role": "forensic lineage, IRDatabase schema, provenance, and telemetry evidence adapter",
+      "status": "READ_ONLY_SOURCE_REVIEWED",
+      "reviewed_artifacts": [
+        "server/resilientRouter.ts",
+        "server/keyPoolManager.ts",
+        "server/nexusAdvancedRoutes.ts",
+        "src/data/forensicBaseline.ts",
+        "src/utils/forensicDeriver.ts"
+      ],
+      "evidence_constraints": {
+        "irdatabase_schema_class": "PROPOSED",
+        "irdatabase_tables": [
+          "nodes",
+          "devices",
+          "identities",
+          "routing_policies",
+          "memory_segments",
+          "sync_sessions",
+          "events",
+          "artifacts",
+          "snapshots",
+          "rollback_points",
+          "provenance_records"
+        ],
+        "actual_database_artifact_at_reviewed_baseline": "MISSING",
+        "reported_ledger_claims": "REPORTED until the underlying ledger and source artifacts are independently verified"
+      }
+    }
+  ],
+  "operator_supplied_references": [
+    {
+      "id": "google-ai-studio-dragoniOS",
+      "kind": "google_ai_studio_app",
+      "title": "Sovereign Seal - DragoniOS Security Host",
+      "app_id": "a0c1bdf0-f983-46da-9371-7fd8f15fa98c",
+      "status": "REFERENCE_ONLY_BROWSER_CONTENT_NOT_INGESTED"
+    },
+    {
+      "id": "google-ai-studio-nexus-forensic",
+      "kind": "google_ai_studio_app",
+      "title": "Nexus Forensic Lineage & IRDat",
+      "app_id": "fbce6739-4bea-41b5-b63c-0607f11ca8dc",
+      "status": "REFERENCE_ONLY_BROWSER_CONTENT_NOT_INGESTED"
+    },
+    {
+      "id": "google-ai-mode-nexus-telemetry-search",
+      "kind": "google_search_ai_mode",
+      "title": "Nexus telemetry ingestion status",
+      "query": "nexus telemetry ingestion status",
+      "evidence_class": "REPORTED",
+      "status": "OPERATOR_SUPPLIED_LINK_NOT_FETCHED"
+    },
+    {
+      "id": "google-ai-mode-rate-exceeded-search",
+      "kind": "google_search_ai_mode",
+      "title": "Rate Exceeded Bypass Engine",
+      "query": "Rate Exceeded Bypass Engine src/rateExceededBypass.ts",
+      "evidence_class": "REPORTED",
+      "status": "OPERATOR_SUPPLIED_CLAIM_NOT_SOURCE_VERIFIED"
+    }
+  ],
+  "integration_status": {
+    "source_registry": "RECORDED",
+    "rate_limit_manager": "IMPLEMENTED_IN_THIS_REPOSITORY",
+    "telemetry_contract": "IMPLEMENTED_IN_THIS_REPOSITORY",
+    "signed_read_only_control_plane": "IMPLEMENTED_IN_THIS_REPOSITORY",
+    "live_google_tab_ingestion": "NOT_CONNECTED",
+    "remote_device_enrollment": "NOT_CONNECTED",
+    "production_deployment": "NOT_CLAIMED"
+  }
+}

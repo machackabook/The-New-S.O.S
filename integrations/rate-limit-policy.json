@@ -1,0 +1,29 @@
+{
+  "policy_version": "1.0.0",
+  "name": "NEXUS_RATE_LIMIT_COORDINATION",
+  "purpose": "Keep HTTP 429 and transient upstream failures inside a bounded queue, retry policy, and observable deferred state.",
+  "defaults": {
+    "max_attempts": 4,
+    "base_delay_ms": 500,
+    "max_delay_ms": 30000,
+    "max_queue_wait_ms": 60000,
+    "jitter_fraction": 0.2
+  },
+  "retryable_http_statuses": [429, 500, 502, 503, 504],
+  "retry_after": {
+    "header": "Retry-After",
+    "honor_server_value": true,
+    "excessive_delay_action": "DEFER_WITH_RETRY_AT"
+  },
+  "replay_policy": {
+    "retry_only_if": ["idempotent_operation", "provider_supported_idempotency_key"],
+    "non_idempotent_429": "RETURN_RATE_LIMIT_DEFERRED",
+    "credential_rotation_on_429": false,
+    "quota_evasion": false,
+    "unbounded_retry": false
+  },
+  "telemetry": {
+    "record": ["provider", "status", "attempt", "delay_ms", "retry_at", "outcome"],
+    "never_record": ["api_key", "authorization_header", "request_secret", "raw_sensitive_payload"]
+  }
+}

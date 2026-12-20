@@ -7,7 +7,12 @@
     "baseline_stage": 59,
     "preservation": {
       "numeral_lock": "137451921129154222",
-      "geometry_cases": ["infinity", "hamiltonian", "triangular", "torus"],
+      "geometry_cases": [
+        "infinity",
+        "hamiltonian",
+        "triangular",
+        "torus"
+      ],
       "existing_stage_records": "append-only; add STAGE-60.md; do not rewrite prior stages",
       "README": "preserve existing source text"
     }
@@ -112,6 +117,8 @@
     "signed_read_only_control_plane": "IMPLEMENTED_IN_THIS_REPOSITORY",
     "live_google_tab_ingestion": "NOT_CONNECTED",
     "remote_device_enrollment": "NOT_CONNECTED",
-    "production_deployment": "NOT_CLAIMED"
+    "production_deployment": "NOT_CLAIMED",
+    "runtime_facade": "IMPLEMENTED_IN_THIS_REPOSITORY",
+    "node_package": "DEPENDENCY_FREE_NODE_24"
   }
 }

@@ -54,6 +54,10 @@ The control plane accepts only signed, short-lived, replay-resistant commands fr
 
 The supplied Google AI Mode search links and AI Studio app references are recorded in `source-registry.json`. Browser host permissions prevented reading the search-tab contents in this run, so those links remain operator-supplied references with REPORTED status. No search result is represented as ingested telemetry.
 
+## Runtime facade
+
+The root package exposes the integrated entry point through `integrations/runtime.ts`. `createNewSOSRuntime()` binds provider invocation through the rate coordinator, evidence-gated telemetry through the configured sink, and signed read-only commands through the enrolled-device context. The package is dependency-free and requires Node.js 24 or later. It is a runtime library, not a deployed network listener; device enrollment and host handlers are supplied by each local agent.
+
 ## Validation
 
 Run the repository integration tests with Node.js 24:

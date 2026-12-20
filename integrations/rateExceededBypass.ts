@@ -201,8 +201,8 @@ export class ProviderRateLimitCoordinator {
     }
   }
 
-  getCooldownUntil(provider: string): string | null {
+  getCooldownUntil(provider: string, now: () => number = Date.now): string | null {
     const value = this.cooldownUntil.get(provider) ?? 0;
-    return value > Date.now() ? new Date(value).toISOString() : null;
+    return value > now() ? new Date(value).toISOString() : null;
   }
 }

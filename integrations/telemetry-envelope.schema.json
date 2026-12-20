@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/machackabook/The-New-S.O.S/blob/main/integrations/telemetry-envelope.schema.json",
+  "title": "NEXUS Telemetry Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "eventId", "sourceId", "sourceRef", "eventType", "observedAt", "receivedAt", "evidenceClass", "payloadHash", "redactionStatus"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "eventId": { "type": "string", "minLength": 8, "maxLength": 128 },
+    "sourceId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$" },
+    "sourceRef": { "type": "string", "minLength": 8, "maxLength": 2048 },
+    "eventType": { "type": "string", "minLength": 3, "maxLength": 96 },
+    "observedAt": { "type": "string", "format": "date-time" },
+    "receivedAt": { "type": "string", "format": "date-time" },
+    "deviceId": { "type": "string", "maxLength": 128 },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "evidenceClass": { "enum": ["VERIFIED", "OBSERVED", "REPORTED", "INFERRED", "PROPOSED", "MISSING"] },
+    "payloadHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "redactionStatus": { "enum": ["complete", "not_required"] },
+    "payload": { "type": "object", "maxProperties": 64 }
+  }
+}

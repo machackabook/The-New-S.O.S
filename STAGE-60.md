@@ -36,11 +36,12 @@ The supplied Nexus telemetry and rate-exceeded search links, plus the two AI Stu
 - Canonical telemetry envelope with source reference, timestamps, SHA-256 payload hash, redaction gate, and evidence class.
 - Nexus Forensic adapter maps redacted findings into the canonical envelope.
 - Signed, time-limited, replay-resistant read-only device command routing. Local handlers are supplied by enrolled agents; no unrestricted remote shell is exposed.
+- Unified runtime facade in `integrations/runtime.ts` connects rate-limited provider calls, telemetry ingestion, and signed command dispatch. A dependency-free Node 24 package manifest exposes the runtime and test commands.
 
 ## Validation
 
 Added Node.js 24 tests for Retry-After parsing, bounded 429 recovery, non-idempotent deferral, authorization failure behavior, provider cooldown, command allowlisting, signature rejection, nonce replay rejection, telemetry redaction, and Nexus Forensic evidence mapping. Added GitHub Actions workflow New S.O.S Integration Gates.
 
-GitHub Actions runs 50609131996 and 50609160546 were observed completing with failure. The connector did not return job steps or logs, so the failure cause is unresolved and no CI pass is claimed. The JSON source registry, rate-limit policy, and telemetry schema were independently parsed successfully through the repository connector. No live device enrollment, browser-tab ingestion, provider quota test, or production deployment is claimed.
+GitHub Actions runs 50609131996 and 50609160546 were observed completing with failure. The connector did not return job steps or logs, so the failure cause is unresolved and no CI pass is claimed. The JSON source registry, rate-limit policy, and telemetry schema were independently parsed successfully through the repository connector. Additional runtime-facade and telemetry-contract tests are now included; the latest commits have not yet returned a new workflow result. No live device enrollment, browser-tab ingestion, provider quota test, or production deployment is claimed.
 
 STATUS: INTEGRATION CONTRACTS ADDED | EVIDENCE GATES PRESERVED | STAGE-59 HISTORY UNCHANGED

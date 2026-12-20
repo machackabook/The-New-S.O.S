@@ -1,0 +1,26 @@
+name: New S.O.S Integration Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  integration-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate rate-limit and control-plane behavior
+        run: node --experimental-strip-types --test tests/*.test.mjs
+      - name: Validate integration manifests
+        run: |
+          python -m json.tool integrations/source-registry.json >/dev/null
+          python -m json.tool integrations/rate-limit-policy.json >/dev/null
+          python -m json.tool integrations/telemetry-envelope.schema.json >/dev/null

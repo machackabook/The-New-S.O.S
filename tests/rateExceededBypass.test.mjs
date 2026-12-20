@@ -68,5 +68,5 @@ test('serializes calls for a provider and reports deferred cooldown', async () =
     RateLimitDeferredError
   );
   assert.equal(calls, 1);
-  assert.ok(coordinator.getCooldownUntil('provider-a'));
+  assert.ok(coordinator.getCooldownUntil('provider-a', () => 1000));
 });

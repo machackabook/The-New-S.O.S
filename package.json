@@ -1,0 +1,20 @@
+{
+  "name": "new-sos-continuity-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-gated continuity, telemetry, rate-limit, and read-only device control runtime for New S.O.S.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "check": "npm test"
+  },
+  "exports": {
+    ".": "./integrations/runtime.ts",
+    "./rate-limit": "./integrations/rateExceededBypass.ts",
+    "./telemetry": "./integrations/telemetry-contract.ts",
+    "./control-plane": "./integrations/control-plane.ts"
+  }
+}
